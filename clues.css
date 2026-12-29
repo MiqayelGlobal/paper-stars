@@ -1,0 +1,135 @@
+/* Paper Stars · the proof sheet */
+#clues {
+  padding-block:clamp(2.5rem,5vw,4.5rem);
+  border-bottom:1px solid var(--line);
+  overflow-wrap:anywhere;
+}
+nav a {min-height:2.8rem;min-width:2.75rem;display:flex;align-items:center;justify-content:center}
+#clue-jump {font-weight:700}
+.proof-intro,#clue-work {display:grid;grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr);gap:clamp(1.5rem,4vw,3.1rem)}
+.proof-intro {align-items:end;margin-bottom:1.8rem}
+.proof-intro p:last-child {max-width:49ch;font-size:1.05rem}
+#clue-head {font-size:clamp(2.75rem,4.55vw,3.86rem);margin:0}
+#clue-head em {white-space:nowrap}
+#clue-work {align-items:start;scroll-margin-top:.4rem}
+.proof-draft {
+  padding:clamp(1.25rem,2.45vw,2rem);
+  border-radius:1.25rem;
+  color:#fff9eb;background:#164a43;
+}
+#clue-step,#clue-count {color:#a6f7d8}
+#clue-title {margin:.18em 0 .38em;font:italic clamp(2rem,3.3vw,2.7rem)/1.08 var(--serif);letter-spacing:-.035em}
+.proof-tag {
+  color:#19243f;background:#fff8e7;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 1.1rem),calc(100% - 1.1rem) 100%,0 100%);
+  margin-block:1.25rem .85rem;padding:1.07rem 1.25rem;
+}
+.proof-tag span {color:#8c301c}
+.proof-tag b {display:block;font:700 clamp(1.16rem,2.1vw,1.62rem)/1.35 var(--mono);letter-spacing:-.035em;margin-top:.18rem}
+#clue-rule,#clue-hint {color:#dff6ee;font-size:.93rem}
+.proof-guesses,.proof-switches {display:grid;gap:.45rem;margin-top:1.1rem}
+.proof-guesses {grid-template-columns:1fr 1fr 1.14fr}
+.proof-draft button {border-color:#96bbb7;font-size:.92rem;padding:.65rem .48rem}
+.proof-draft :focus-visible {outline-color:#ffca7c}
+.proof-switches {margin-bottom:.9rem}
+.proof-switches button {display:grid;grid-template-columns:3.4rem 1fr 3.7rem;align-items:center;text-align:left;gap:.35rem;padding-inline:.8rem}
+.proof-switches button b {font:700 .93rem/1.3 var(--mono);letter-spacing:-.035em}
+.proof-switches button span {font-size:.84rem;text-align:right;font-weight:700}
+.proof-switches [aria-pressed=false] b {text-decoration:line-through;color:#d2eae0}
+.proof-switches [aria-pressed=true],.proof-next:enabled,.proof-guesses button,.proof-actions button {
+  background:#ffcf8d;color:#1d2441;border-color:#ffcf8d;
+}
+#clue-pair {margin-top:.9rem}
+#clue-pair [data-act="pin"] {width:100%;color:#fff6d6}
+#clue-pair [data-act="pin"]:disabled {opacity:.8}
+#clue-saved:not([hidden]) {display:flex;align-items:center;flex-wrap:wrap;gap:.45rem;padding:.6rem .8rem;background:#fff8e7;color:#19243f;border-radius:.8rem}
+#clue-saved div {flex:1 1 9rem;min-width:0}
+#clue-saved span {color:#8c301c;font-weight:700}
+#clue-saved b {display:block;font:700 .95rem/1.4 var(--mono)}
+#clue-saved button {color:#19243f;background:#ffcf8d;border-color:#8c301c;padding-inline:1rem}
+#clue-saved button:focus-visible {outline-color:#19243f}
+#clue-joined {font-size:.93rem;color:#fff9eb}
+@media(prefers-reduced-motion:no-preference){
+  #clue-saved:not([hidden]) {animation:pair-in .21s ease-out both}
+  @keyframes pair-in {from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}
+}
+#clue-count {font-weight:700;font-size:1.05rem}
+.proof-next {margin-top:.9rem;width:100%}
+.proof-next:disabled {background:#275950;color:#d5e8e1;border-color:#678f84}
+.proof-symbols {position:absolute}
+.proof-top,.proof-actions {display:flex;justify-content:space-between;align-items:center;min-height:3rem;gap:.7rem;flex-wrap:wrap}
+.proof-top .label {color:var(--accent)}
+.proof-top button {font-size:.9rem;padding:.4rem 0;text-decoration:underline;text-underline-offset:.2rem}
+#clue-ledger table {border-collapse:separate;border-spacing:0 .3rem;width:100%;font-size:.93rem}
+#clue-ledger th,#clue-ledger td {text-align:left;padding:.48rem}
+#clue-ledger thead th {font:650 .85rem/1.2 var(--mono);color:var(--muted);padding-block:.2rem}
+#clue-ledger tbody tr {background:var(--soft);transition:background-color .18s ease,color .18s ease}
+#clue-ledger tbody th {border-radius:.5rem 0 0 .5rem;padding-left:.95rem}
+#clue-ledger tbody td:last-child {border-radius:0 .5rem .5rem 0;padding-right:.85rem}
+#clue-ledger tbody tr[data-fit=true] {background:#b4e9d5;color:#113d33}
+#clue-ledger tbody tr[data-fit=false] {color:var(--muted)}
+#clue-ledger svg:not(.proof-symbols) {width:1.85rem;height:1.85rem;vertical-align:middle;fill:currentColor;margin-right:.55rem}
+#clue-ledger tr:nth-child(3n+1) svg {color:var(--accent)}
+#clue-ledger tr[data-fit=true] svg {color:#164a43}
+#clue-ledger .proof-price,#clue-price-heading {text-align:right;white-space:nowrap}
+#clue-ledger .proof-price {font:600 .94rem/1.5 var(--mono);letter-spacing:-.03em}
+.proof-mark {width:2rem;font-weight:800}
+.proof-observation {margin-top:.65rem;font-size:.95rem}
+#clues[data-phase=predict] .proof-observation {display:none}
+#clue-orders {display:grid;grid-template-columns:repeat(auto-fit,minmax(2.78rem,1fr));gap:.35rem;margin-top:1rem}
+#clue-orders [aria-pressed=true] {background:#ffcf8d;color:#1d2441;border-color:#ffcf8d}
+@media(max-width:24rem){#clue-orders {grid-template-columns:repeat(3,1fr)}}
+#clue-answer {color:var(--accent);font-weight:700;margin-bottom:.18rem}
+#clue-scores {font:700 1rem/1.65 var(--mono);white-space:pre-line;color:#ffcf8d;margin-bottom:.75rem}
+#clues[data-phase=done] #clue-work {display:block}
+#clues[data-phase=done] .proof-draft {max-width:41rem;margin:auto}
+.proof-actions {margin-top:1rem}
+.proof-actions a {font-weight:650;padding:.72rem 0}
+.proof-actions button {padding-inline:1.25rem}
+.proof-note {font-size:.91rem;color:var(--muted);max-width:88ch;margin-top:1.25rem}
+#clue-predict,#clue-edit,#clue-recap,.proof-observation {animation:appear .21s ease-out}
+@media(hover:hover) {
+  .proof-draft button:enabled:hover {background:#ffe3ad;color:#1d2441}
+  .proof-draft button[aria-pressed=false]:hover {background:#236156;color:#fff8e7}
+  .proof-top button:hover {color:var(--accent)}
+}
+@media(max-width:65rem){
+  .proof-switches button b {font-size:.86rem}
+  #clue-ledger td,#clue-ledger th {padding:.4rem .32rem}
+}
+@media(max-width:53rem) {
+  .proof-intro,#clue-work {grid-template-columns:minmax(0,1fr);gap:1rem}
+  .proof-intro {margin-bottom:1.25rem}
+  #clue-ledger table {border-spacing:0 .23rem}
+  #clue-ledger td,#clue-ledger th {padding-block:.35rem}
+  #clue-ledger svg:not(.proof-symbols) {height:1.44rem;width:1.44rem}
+}
+@media(max-width:37rem){
+  .mast {flex-wrap:wrap;gap:.12rem;padding-top:.65rem}
+  nav {width:100%;gap:.5rem}
+  nav a {font-size:.88rem}
+}
+@media(max-width:26rem) {
+  .proof-draft {padding:1.1rem}
+  .proof-switches button {padding:.6rem;grid-template-columns:3rem 1fr 3.4rem}
+  .proof-draft button {font-size:.86rem}
+  .proof-tag {padding:.84rem}
+  #clue-ledger table {font-size:.86rem}
+  #clue-ledger td,#clue-ledger th {padding:.45rem .22rem}
+  #clue-ledger .proof-price {font-size:.85rem}
+  #clue-ledger tbody th {padding-left:.55rem}
+  #clue-ledger tbody td:last-child {padding-right:.45rem;width:1.42rem}
+  #clue-ledger svg:not(.proof-symbols) {margin-right:.3rem}
+}
+@media(max-width:23rem) {
+  nav {gap:.16rem}
+  nav a {font-size:.78rem}
+  #clue-ledger svg {display:none}
+  .proof-guesses button {padding-inline:.24rem}
+  .proof-switches button {grid-template-columns:1fr auto;gap:.05rem}
+  .proof-switches button b {grid-row:2;grid-column:1/-1}
+  #clue-ledger thead th {font-size:.75rem}
+  .proof-top {gap:0}
+  .proof-top button {font-size:.84rem}
+  .proof-tag b {font-size:1rem}
+}
