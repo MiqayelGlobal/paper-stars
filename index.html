@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#f7f5eb">
+  <title>Paper Stars — An independent AnomaPay lesson</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="studio.css">
+  <script defer src="lesson.js"></script>
+  <script defer src="studio.js"></script>
+  <link rel="stylesheet" href="case.css">
+  <script defer src="case.js"></script>
+  <link rel="stylesheet" href="rehearsal.css">
+  <script defer src="rehearsal.js"></script>
+  <link rel="stylesheet" href="clues.css">
+  <script defer src="sdk-display.js"></script>
+  <script defer src="clues.js"></script>
+  <link rel="stylesheet" href="subtotal.css">
+  <script defer src="subtotal.js"></script>
+  <link rel="stylesheet" href="double.css">
+  <script defer src="double.js"></script>
+  <link rel="stylesheet" href="editor.css">
+  <script defer src="editor.js"></script>
+</head>
+<body>
+  <a class="skip" href="#lesson">Skip to the lesson</a>
+  <header class="wrap mast">
+    <a class="brand" href="#lesson" aria-label="Paper Stars, back to the lesson">
+      <svg viewBox="0 0 44 44" width="42" height="42" aria-hidden="true">
+        <path fill="currentColor" d="M22 0l4 12 12-6-6 12 12 4-12 4 6 12-12-6-4 12-4-12-12 6 6-12-12-4 12-4-6-12 12 6Z"/>
+        <path d="M9 22Q22 9 35 22Q22 35 9 22Z" fill="#f7f5eb"/><circle fill="currentColor" cx="22" cy="22" r="5"/>
+      </svg>
+      Paper Stars
+    </a>
+    <nav aria-label="Lesson links"><a id="desk-link" href="#desk" hidden>Desk</a><a id="clue-link" href="#clues" hidden>Clues</a><a href="#studio">Studio</a><a href="#quiz">Quiz</a><a href="#sources">Sources</a></nav>
+  </header>
+  <main class="wrap">
+    <noscript>This offline exercise needs JavaScript. The three checks and source notes below are available without it.</noscript>
+    <section id="lesson" class="lab" aria-labelledby="title">
+      <div class="controls">
+        <p class="label chapter">01 / AnomaPay field guide</p>
+        <h1 id="title">Who can read <em>the receipt?</em></h1>
+        <p class="story">Mira hired Jo to design a poster for <strong>24 paper stars</strong>. Change the payment type and the viewer to see who learns what.</p>
+        <p class="disclaimer">Fictional example · No real funds, accounts or transfers</p>
+        <div class="option-group" role="group" aria-labelledby="payment">
+          <h2 id="payment" class="label">Payment type</h2>
+          <div class="pills">
+            <button id="public" type="button" aria-pressed="false">Public transfer</button>
+            <button id="shielded" type="button" aria-pressed="true">AnomaPay <span class="minor">· Shielded</span></button>
+          </div>
+          <p class="caption">“Shielded” means both sides are inside the AnomaPay pool.</p>
+        </div>
+        <div class="option-group" role="group" aria-labelledby="view">
+          <h2 id="view" class="label">Whose view?</h2>
+          <div class="viewers">
+            <button id="observer" type="button" aria-pressed="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12Q12 -4 23 12Q12 28 1 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+              Chain observer
+            </button>
+            <button id="sender" type="button" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 19 5M6 5h13v13"/></svg>
+              Sender
+            </button>
+            <button id="recipient" type="button" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4 5 19M18 19H5V6"/></svg>
+              Recipient
+            </button>
+            <button id="prover" type="button" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6Zm-4 9 3 3 5-5"/></svg>
+              Proving service
+            </button>
+          </div>
+        </div>
+        <a id="desk-jump" href="#desk" hidden>Test yourself on a mixed payout ↓</a>
+      </div>
+      <div class="stage">
+        <svg class="orbits" viewBox="0 0 520 560" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+          <g fill="none" stroke="currentColor">
+            <ellipse cx="266" cy="264" rx="220" ry="430" transform="rotate(53 266 264)"/>
+            <ellipse cx="266" cy="264" rx="195" ry="430" transform="rotate(53 266 264)"/>
+            <ellipse cx="266" cy="264" rx="170" ry="430" transform="rotate(53 266 264)"/>
+          </g>
+          <path d="M449 34q3 28 27 31-24 2-27 29-3-27-27-29 24-3 27-31ZM43 391q2 17 17 19-15 2-17 19-2-17-16-19 14-2 16-19Z" fill="#ffbd66"/>
+        </svg>
+        <div class="stage-caption label"><span>Field notes</span><span>Simulation</span></div>
+        <div class="live" aria-live="polite" aria-atomic="true">
+          <article id="receipt" data-route="shielded" aria-labelledby="who">
+            <div class="ticket-title">
+              <div><p id="scope" class="label">AnomaPay · internal</p>
+                <h2 id="who">Chain observer</h2></div>
+              <svg viewBox="0 0 50 50" aria-hidden="true"><circle cx="25" cy="25" r="23" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="3 2"/>
+                <path fill="currentColor" d="m25 6 4 14 14 5-14 4-4 14-4-14-14-4 14-5Z"/></svg>
+            </div>
+            <dl id="fields">
+              <div><dt>From</dt><dd id="field0">Hidden</dd></div>
+              <div><dt>To</dt><dd id="field1">Hidden</dd></div>
+              <div><dt>Asset</dt><dd id="field2">Hidden</dd></div>
+              <div><dt>Amount</dt><dd id="field3">Hidden</dd></div>
+            </dl>
+            <div id="unused" hidden>Outside this payment type</div>
+            <div class="ticket-foot"><span>Illustration only</span><span>PS—024</span></div>
+          </article>
+          <p id="description">Select a viewer to explore the example.</p>
+        </div>
+      </div>
+    </section>
+    <aside class="note" aria-labelledby="clue">
+      <div><h2 id="clue">What if Mira tells someone?</h2><p>Compare the chain record with a clue from outside the app.</p></div>
+      <button id="togglePost" type="button" aria-expanded="false" aria-controls="post"><span id="postAction">Show a fictional public post</span><span class="plus" aria-hidden="true">+</span></button>
+      <div id="post" hidden>
+        <blockquote>“I paid Jo 24 paper stars for this poster!” <cite>— Mira, fictional post</cite></blockquote>
+        <p>Anyone reading this post learns the names and price Mira claims. The chain record above has stayed the same. The post alone cannot prove the payment happened. <a id="clue-jump" href="#clues" hidden>Test a nameless message ↓</a></p>
+      </div>
+    </aside>
+    <section id="desk" aria-labelledby="desk-head" hidden>
+      <div class="desk-guide">
+        <p class="label chapter">02 / The payout desk</p>
+        <h2 class="big" id="desk-head">Spot the <em>public exit.</em></h2>
+        <p>Jo pays three helpers from one shielded balance on BNB Smart Chain. Can one address become public while another stays hidden?</p>
+        <p class="caption">Two fictional print jobs · No money sent</p>
+        <details>
+          <summary>See the two routes</summary>
+          <dl>
+            <div><dt>Pay Address · <code>AnomaAddress</code></dt><dd>An internal transfer stays inside the AnomaPay pool. A chain observer sees contract activity but no destination address for this leg.</dd></div>
+            <div><dt>Wallet address · <code>EvmAddress</code></dt><dd>A withdrawal leaves the pool. Its destination address is public. The SDK calls this operation a burn.</dd></div>
+          </dl>
+          <p>The exercise applies these rules to each planned destination separately. A public address alone doesn’t reveal a name. Anoma reports that proving infrastructure temporarily processes transfer details.</p>
+          <a href="https://docs.anoma.net/transfers" target="_blank" rel="noopener noreferrer">Anoma’s transfer guide ↗</a>
+        </details>
+        <a data-link-rehearsal href="#rehearsal" hidden>Try a new brief ↓</a>
+      </div>
+      <div id="desk-plan" role="group" aria-labelledby="desk-title">
+        <div class="job-head">
+          <p class="label" id="desk-step"></p>
+          <svg viewBox="0 0 132 36" aria-hidden="true" class="job-map">
+            <path d="M7 18h28"/><circle cx="7" cy="18" r="5"/>
+            <g data-path=""><path d="M35 18c21 0 17-13 35-13h55"/><circle cx="125" cy="5" r="4"/></g>
+            <g data-path=""><path d="M35 18h90"/><circle cx="125" cy="18" r="4"/></g>
+            <g data-path=""><path d="M35 18c21 0 17 13 35 13h55"/><circle cx="125" cy="31" r="4"/></g>
+          </svg>
+        </div>
+        <h3 id="desk-title" tabindex="-1" aria-describedby="desk-ask"></h3>
+        <div id="desk-main">
+          <p id="desk-ask" aria-live="polite"></p>
+          <div class="job-rows" role="group" aria-labelledby="desk-ask">
+            <button class="job-tile" type="button" data-desk="pick">
+              <span class="job-person"><b></b><span class="job-role"></span></span>
+              <span class="job-route"></span><span class="job-mark"></span><span class="job-hit"></span>
+            </button>
+            <button class="job-tile" type="button" data-desk="pick">
+              <span class="job-person"><b></b><span class="job-role"></span></span>
+              <span class="job-route"></span><span class="job-mark"></span><span class="job-hit"></span>
+            </button>
+            <button class="job-tile" type="button" data-desk="pick">
+              <span class="job-person"><b></b><span class="job-role"></span></span>
+              <span class="job-route"></span><span class="job-mark"></span><span class="job-hit"></span>
+            </button>
+          </div>
+          <div id="desk-guess" class="job-cta">
+            <button data-desk="none" type="button">None visible</button>
+            <button data-desk="reveal" type="button" class="job-run">Check my prediction</button>
+          </div>
+          <div id="desk-fix" hidden>
+            <p class="job-rule">A burn is a withdrawal. A transfer stays in the pool.</p>
+            <p id="desk-brief"></p>
+            <div id="desk-decide" role="group" aria-describedby="desk-brief">
+              <button data-desk="keep" type="button">Keep the wallet</button>
+              <button data-desk="replace" type="button">Use the confirmed Pay Address</button>
+              <button data-desk="pause" type="button">Pause and ask</button>
+            </div>
+            <p id="desk-hint" role="status"></p>
+          </div>
+          <div id="desk-fixed" hidden>
+            <p id="desk-outcome"></p>
+            <button data-desk="next" class="job-run" type="button"></button>
+          </div>
+        </div>
+        <div id="desk-results" hidden>
+          <p>First predictions stay separate from the revised plans.</p>
+          <div class="job-score">
+            <h4>Night market</h4><b id="desk-score0"></b>
+            <p id="desk-miss0"></p><p id="desk-action0"></p>
+          </div>
+          <div class="job-score">
+            <h4>Gallery opening</h4><b id="desk-score1"></b>
+            <p id="desk-miss1"></p><p id="desk-action1"></p>
+          </div>
+          <p>The public view can differ for each recipient. The proving service can still process details temporarily. Only these practice results appear here, and refreshing clears them.</p>
+          <div class="job-cta">
+            <button data-desk="restart" type="button">Play again</button>
+            <a href="#studio">Try the studio →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="rehearsal" aria-labelledby="rehearsal-title" hidden>
+      <div class="trial-intro">
+        <p class="label chapter">Payout desk / A new brief</p>
+        <h2 class="big" id="rehearsal-title">Zero exits.<br><em>Who’s missing?</em></h2>
+        <p>All three artists want private destinations. Lia and Tao confirmed both a Pay Address and a wallet. Bo confirmed only a wallet.</p>
+        <p>Include everyone you can without exposing any destination. Choose <b>Pool</b> for a Pay Address, <b>Wallet</b> for a public exit or <b>Hold</b> to leave someone out.</p>
+        <p class="caption">A fictional plan. Nothing is sent. Contract activity can still be visible.</p>
+      </div>
+      <div class="trial-board">
+        <div class="trial-top"><span class="label">Poster run / 03</span><button type="button" data-part="reset">Reset ↺</button></div>
+        <template data-part="template">
+          <div role="group" class="trial-row">
+            <span><b></b><small></small></span>
+            <div><button type="button">Pool</button><button type="button">Wallet</button><button type="button">Hold</button></div>
+            <strong></strong>
+          </div>
+        </template>
+        <div data-part="rows"></div>
+        <div data-part="result" role="status" aria-atomic="true">
+          <p class="label" data-part="status"></p>
+          <h3 data-part="score"></h3>
+          <p data-part="message"></p>
+        </div>
+        <details data-part="trace">
+          <summary>Inspect the SDK calls</summary>
+          <code data-part="calls"></code>
+          <p>We run the receiver method from Anoma App SDK 2.0.1. Local stand-ins record which branch it chooses. A burn means a withdrawal. We leave held and unconfirmed rows out before the method runs.</p>
+        </details>
+      </div>
+    </section>
+    <section id="clues" aria-labelledby="clue-head" hidden>
+      <div class="proof-intro">
+        <div>
+          <p class="label chapter">02B / The proof sheet</p>
+          <h2 class="big" id="clue-head">What gives <em>it away?</em></h2>
+        </div>
+        <p>A shielded transfer keeps the price off the public chain. But the studio team has an order sheet. Could someone match a nameless message to one order?</p>
+      </div>
+      <div id="clue-work">
+        <div class="proof-draft">
+          <p class="label" id="clue-step"></p>
+          <h3 tabindex="-1" id="clue-title"></h3>
+          <div id="clue-editor">
+            <p id="clue-task"></p>
+            <div id="clue-predict">
+              <div class="proof-tag">
+                <span class="label">Draft message</span>
+                <b id="clue-label"></b>
+              </div>
+              <p id="clue-rule"></p>
+              <div class="proof-guesses" role="group" aria-labelledby="clue-task">
+                <button type="button" data-act="guess" data-value="1">1 order</button>
+                <button type="button" data-act="guess" data-value="2">2 orders</button>
+                <button type="button" data-act="guess" data-value="3">3 or more</button>
+              </div>
+            </div>
+            <div id="clue-edit" hidden>
+              <div id="clue-orders" role="group" aria-label="Select a source order" hidden>
+                <button type="button" data-act="order" data-value="0">A</button>
+                <button type="button" data-act="order" data-value="1">B</button>
+                <button type="button" data-act="order" data-value="2">C</button>
+                <button type="button" data-act="order" data-value="3">D</button>
+                <button type="button" data-act="order" data-value="4">E</button>
+                <button type="button" data-act="order" data-value="5">F</button>
+              </div>
+              <div id="clue-pair" hidden>
+                <button type="button" data-act="pin">Pin as first note →</button>
+                <div id="clue-saved" hidden>
+                  <div><span>First note</span><b id="clue-note"></b></div>
+                  <button type="button" data-act="unpin">Unpin</button>
+                </div>
+              </div>
+              <div class="proof-switches" role="group" aria-label="Choose which clues to show in the message">
+                <button type="button" data-act="toggle" data-value="1">Price <b></b><span></span></button>
+                <button type="button" data-act="toggle" data-value="2">Day <b></b><span></span></button>
+                <button type="button" data-act="toggle" data-value="4">Design <b></b><span></span></button>
+              </div>
+              <div role="status" aria-atomic="true">
+                <p id="clue-joined" hidden></p>
+                <p id="clue-count"></p>
+                <p id="clue-hint"></p>
+              </div>
+              <button class="proof-next" type="button" data-act="next"></button>
+            </div>
+          </div>
+          <div id="clue-recap" hidden>
+            <p id="clue-scores"></p>
+            <p>One clue can leave room for doubt. Two together can single out an order, even when the payment stays shielded. Share only what the reader needs.</p>
+            <button type="button" class="proof-next" data-act="explore">Explore all six orders →</button>
+            <div class="proof-actions">
+              <button type="button" data-act="restart">Try again</button>
+              <a href="#studio">Try the studio →</a>
+            </div>
+          </div>
+        </div>
+        <div id="clue-ledger">
+          <div class="proof-top">
+            <p class="label">Order sheet · STAR</p>
+            <button data-act="compare" type="button" hidden>Show raw prices</button>
+          </div>
+          <svg width="0" height="0" aria-hidden="true" class="proof-symbols">
+            <defs>
+              <g id="print-Moon"><path d="M23 2a17 17 0 1 0 12 26A18 18 0 0 1 23 2Z"/><path d="m30 4 1.5 6L38 12l-6.5 2-1.5 6-2-6-6-2 6-2Z"/></g>
+              <g id="print-Sun"><path d="M20 0l4 10 10-4-4 10 10 4-10 4 4 10-10-4-4 10-4-10-10 4 4-10L0 20l10-4L6 6l10 4Z"/><circle fill="#fff8e7" r="5" cx="20" cy="20"/></g>
+              <path id="print-Leaf" d="M5 30C-2 5 17 6 37 2c-4 21-3 36-27 33l18-23L7 37l-4 1 2-5 16-20Z"/>
+            </defs>
+          </svg>
+          <table>
+            <thead><tr><th>Job</th><th>Design</th><th>Day</th><th id="clue-price-heading">Raw price</th><th aria-label="Matches"></th></tr></thead>
+            <tbody id="clue-roll"></tbody>
+          </table>
+          <template id="clue-ticket">
+            <tr>
+              <th scope="row"><b></b></th>
+              <td><svg viewBox="0 0 40 40" aria-hidden="true"><use></use></svg><span class="proof-design"></span></td>
+              <td class="proof-day"></td>
+              <td class="proof-price"></td>
+              <td class="proof-mark"></td>
+            </tr>
+          </template>
+          <div class="proof-observation">
+            <p id="clue-answer"></p>
+            <p id="clue-why"></p>
+          </div>
+        </div>
+      </div>
+      <p class="proof-note">Prices use the Anoma App SDK 2.0.1 display helper offline. STAR and all six orders are invented. Matches only count these rows. They cannot prove a payment or guarantee anonymity. <a href="#subtotal" id="sub-link" hidden>Try a second receipt ↓</a></p>
+    </section>
+    <section id="subtotal" hidden aria-labelledby="subtotal-title">
+      <div>
+        <p class="label chapter">02C / A second receipt</p>
+        <h2 class="big" id="subtotal-title">The tip that<br><em>gives it away.</em></h2>
+        <p>On the studio sheet, orders A and B both display <b id="sub-base"></b>. The team knows both exact prices. A customer posts the rounded total and the tip.</p>
+        <p>Can the team tell which order it was? Change the last digit of the tip. Find every tip that separates the two totals.</p>
+        <p class="caption">Two fictional orders. The lesson adds exact prices, then uses the SDK to format each total offline. Nothing moves on a chain.</p>
+      </div>
+      <div class="sub-paper">
+        <div class="sub-top"><span class="label">Tip / STAR</span></div>
+        <div class="sub-readout">0.000000<b id="sub-digit">0</b></div>
+        <div id="sub-keys" role="group" aria-label="Choose the last digit of the tip"></div>
+        <div class="sub-ticket" role="status" aria-atomic="true">
+          <p>A <b id="sub-a"></b></p>
+          <p>B <b id="sub-b"></b></p>
+          <h3 id="sub-answer"></h3>
+          <p id="sub-count"></p>
+          <p id="sub-why"></p>
+        </div>
+        <details id="sub-details">
+          <summary>Show the exact totals</summary>
+          <p id="sub-math"></p>
+          <p>The studio adds the tip before rounding. Here the seventh digit decides whether the sixth rounds up.</p>
+        </details>
+      </div>
+    </section>
+    <section id="pair-lab" hidden aria-labelledby="pair-title">
+      <div>
+        <p class="label chapter">02D / Repeat orders</p>
+        <h2 class="big" id="pair-title">Same customer.<br><em>Two clues.</em></h2>
+        <p>Five fictional plans have fixed monthly prices. A Coral subscriber shares two rounded totals and both tips. The studio knows the prices and that the same plan was bought twice.</p>
+        <p>Increase the second tip by one step. Each receipt still fits three plans. How many fit both?</p>
+        <p class="caption">✓ matches that receipt. Try hiding a total before sharing. This offline SDK example narrows down a plan, never a real person.</p>
+      </div>
+      <div class="sub-paper">
+        <div class="sub-top"><span class="label">Tips / STAR</span><span id="pair-reset-slot"></span></div>
+        <div id="pair-first" class="pair-pick"><div><b id="pair-first-digit"></b><small id="pair-first-total"></small></div></div>
+        <div id="pair-second" class="pair-pick"><div><b id="pair-second-digit"></b><small id="pair-second-total"></small></div></div>
+        <div class="pair-head" aria-hidden="true"><b>Plan</b><span>Price</span><b>1</b><b>2</b></div>
+        <ul id="pair-list" aria-label="Plans matching receipts one and two"></ul>
+        <div class="pair-summary" role="status" aria-atomic="true">
+          <h3 id="pair-count"></h3><p id="pair-explain"></p>
+        </div>
+        <div id="pair-hide-slot"></div>
+      </div>
+    </section>
+    <section id="ed-lab" aria-labelledby="ed-title" hidden>
+      <div>
+        <p class="label chapter">02E / Your turn</p>
+        <h2 class="big" id="ed-title">What can<br><em>you leave in?</em></h2>
+        <p>Jo needs examples for a print workshop. A subscriber agreed to share two rounded totals only if at least <strong>three plans</strong> still fit. Keep as many totals as you can under that rule.</p>
+        <p>Each pair comes from one plan. The class knows the two tips and the five prices above. A tick means the plan matches that displayed total. Tap a total to hide it.</p>
+        <p class="caption">The three-plan rule is fictional. Other clues could narrow the list. These labels use Anoma App SDK 2.0.1 offline. Nothing gets sent.</p>
+        <p class="label" id="ed-tally"></p>
+      </div>
+      <div class="sub-paper">
+        <div class="sub-top"><span id="ed-num" class="label"></span><span id="ed-restart"></span></div>
+        <div id="ed-pick"></div>
+        <div class="ed-totals"><div><strong id="ed-sum0"></strong><span id="ed-hint0"></span></div><div><strong id="ed-sum1"></strong><span id="ed-hint1"></span></div></div>
+        <ol id="ed-plans" aria-label="Matching plans by first and second total"></ol>
+        <div class="pair-summary" role="status" aria-atomic="true"><h3 id="ed-count"></h3><p id="ed-result"></p></div>
+        <div id="ed-actions"></div>
+      </div>
+    </section>
+    <section id="studio" aria-labelledby="st-title">
+      <div class="st-top">
+        <div>
+          <p class="label chapter">03 / The print studio</p>
+          <h2 id="st-title" class="big">Who gets <em>a copy?</em></h2>
+          <p class="st-intro">Mira paid Jo inside AnomaPay. Now four people want details. Build a different note for each audience, or decide when to pause. This is a paper exercise. Nothing gets sent.</p>
+        </div>
+        <ol id="st-progress" aria-label="Audience order"></ol>
+      </div>
+      <div id="st-step">
+        <div class="st-control"><span class="label" id="st-index"></span><div id="st-undo"></div><div id="st-reset"></div></div>
+        <h3 id="st-to" tabindex="-1"></h3>
+        <p id="st-brief"></p>
+        <div id="st-open">
+          <section class="st-box" aria-label="Select details">
+            <div class="st-control"><h4>Choose details</h4><div id="st-all"></div></div>
+            <div id="st-pieces"></div>
+          </section>
+          <section class="st-envelope" aria-label="Fictional envelope preview">
+            <div class="st-stamp" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M32 1l5 18 17-9-8 17 17 5-17 5 8 17-17-9-5 18-5-18-17 9 8-17-17-5 17-5-8-17 17 9z" fill="#ffbd66"/><circle cx="32" cy="32" r="7" fill="#1d2441"/></svg></div>
+            <small>FOR THE</small><strong id="st-dest"></strong>
+            <div id="st-preview" aria-live="polite"></div>
+            <div class="st-countline"><span>PS · SAMPLE</span><span id="st-count"></span></div>
+          </section>
+          <div class="st-checks"><div id="st-seal"></div><div id="st-hold"></div></div>
+        </div>
+        <div id="st-closed" hidden><ol id="st-summary"></ol><a href="#quiz">Try the quiz →</a></div>
+        <p id="st-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+    <section id="quiz" class="review" aria-labelledby="quiz-title">
+      <div><p class="label chapter">04 / Quick quiz</p><h2 class="big" id="quiz-title">Test your <em>view.</em></h2>
+      <p>Three questions about the shielded example. No scores or personal details are saved.</p></div>
+      <div>
+        <div id="exercise">
+          <p class="label" id="position">Question 1 of 3</p>
+          <h3 id="prompt" tabindex="-1">Which detail can a chain observer see during the shielded transfer?</h3>
+          <div role="group" aria-labelledby="prompt" class="choices">
+            <button type="button" id="choice0">The exact payment amount</button>
+            <button type="button" id="choice1">Activity at the protocol contracts</button>
+            <button type="button" id="choice2">Jo’s receiving address</button>
+          </div>
+          <p role="status" id="feedback" aria-live="polite"></p>
+          <button type="button" id="next" class="solid" disabled>Next question</button>
+        </div>
+        <div id="summary" hidden>
+          <h3 id="finish" tabindex="-1">Three checks complete</h3>
+          <p>You spotted the difference between a public record, a service processing details and a public address at the edge of the pool.</p>
+          <button type="button" class="solid" id="again">Try the quiz again</button>
+        </div>
+      </div>
+    </section>
+    <section aria-labelledby="before" class="checklist">
+      <p class="label chapter">05 / Checklist</p>
+      <h2 class="big" id="before">Before choosing a payment type</h2>
+      <ol>
+        <li><h3>Check both ends</h3><p>Is each side inside the pool? A deposit or withdrawal exposes a public address. Confirm who controls the intended destination separately.</p></li>
+        <li><h3>Check the audience</h3><p>What would an observer see? Who else processes the details? Anoma says the proving service can see them during processing and runs compliance checks.</p></li>
+        <li><h3>Check the context</h3><p>What would a message, invoice or public post reveal? Recheck the current app terms, supported network, asset and fees. This example models none of those costs.</p></li>
+      </ol>
+    </section>
+    <footer id="sources">
+      <h2>Sources and scope</h2>
+      <p>Independent educational model based on Anoma documentation reviewed 29 December 2026. The receipt is an illustration of what a viewer can know. The people, address labels and paper stars are invented. The pool’s total balance is public. The receipt models internal transfers. The payout desk also covers withdrawals. Neither exercise covers swaps or payment links, and neither promises anonymity.</p>
+      <div class="sources">
+        <a href="https://docs.anoma.net/anoma-pay-introduction" target="_blank" rel="noopener noreferrer">Public transfers and pools ↗</a>
+        <a href="https://docs.anoma.net/anoma-pay-privacy-guarantees" target="_blank" rel="noopener noreferrer">Deposit and withdrawal visibility ↗</a>
+        <a href="https://docs.anoma.net/anoma-pay-trust-model" target="_blank" rel="noopener noreferrer">Proving service and trust ↗</a>
+      </div>
+      <p class="caption">Only the documentation links need internet access. No wallet connection or personal information is needed.</p>
+    </footer>
+  </main>
+</body>
+</html>
