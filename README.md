@@ -6,7 +6,17 @@ Open [index.html](index.html) locally in a modern browser. Try the [draft editor
 
 ## What runs
 
-This is a teaching simulation. Paper Stars uses two display helpers and an isolated receiver method from the Anoma SDK with inert dependencies. It never connects a wallet, submits transactions or proves the privacy of a real transfer. The exercises use invented records. AI assistance was used in development and testing.
+This is a teaching simulation. Paper Stars uses two display helpers and an isolated receiver method from the Anoma SDK with inert dependencies. It never connects a wallet, submits transactions or proves the privacy of a real transfer. The classroom stories are fictional. The three exhibits in the on-chain exercise use public records. AI assistance was used in development and testing.
+
+## What can you prove?
+
+Open [the three exhibits](index.html#chain). On 28 December 2026 UTC, BNB Smart Chain recorded three transactions that [Anoma Explorer](https://explorer.anoma.net/) indexes. The first exhibit includes a public deposit of 2.017838 USDT. The others have no token transfer event. A missing log cannot establish a zero payment. Calling the same contract cannot establish a shared customer.
+
+These are independent public records. There is no claim they came from the AnomaPay interface, share a user, or form a single payment trail. See [AnomaPay's visibility model](https://docs.anoma.net/anoma-pay-privacy-guarantees) for the distinction between deposits and internal payments.
+
+Choose a caption, correct it if needed and continue. The first answer per exhibit stays in memory until reset or reload. The optional text download contains the three first choices, checked answers, score and public references. It includes no names or timestamps. A self-check cannot authenticate a participant or establish learning gains.
+
+To reproduce the evidence check, run `python -B verify-chain.py` with Node and network access. It compares each public Anoma Explorer page with its successful BNB mainnet receipt, including contract, block, log index and transfer events. Service outages or page layout changes can interrupt this optional check. The lesson itself runs offline.
 
 ## Verify
 
