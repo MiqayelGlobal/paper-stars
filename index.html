@@ -24,6 +24,8 @@
   <script defer src="double.js"></script>
   <link rel="stylesheet" href="editor.css">
   <script defer src="editor.js"></script>
+  <link rel='stylesheet' href="chain.css">
+  <script defer src="chain.js"></script>
 </head>
 <body>
   <a class="skip" href="#lesson">Skip to the lesson</a>
@@ -377,7 +379,7 @@
         <p>Jo needs examples for a print workshop. A subscriber agreed to share two rounded totals only if at least <strong>three plans</strong> still fit. Keep as many totals as you can under that rule.</p>
         <p>Each pair comes from one plan. The class knows the two tips and the five prices above. A tick means the plan matches that displayed total. Tap a total to hide it.</p>
         <p class="caption">The three-plan rule is fictional. Other clues could narrow the list. These labels use Anoma App SDK 2.0.1 offline. Nothing gets sent.</p>
-        <p class="label" id="ed-tally"></p>
+        <p class="label" id="ed-tally"></p><p><a id="chain-jump" href="#chain" hidden>Try three real records →</a></p>
       </div>
       <div class="sub-paper">
         <div class="sub-top"><span id="ed-num" class="label"></span><span id="ed-restart"></span></div>
@@ -386,6 +388,34 @@
         <ol id="ed-plans" aria-label="Matching plans by first and second total"></ol>
         <div class="pair-summary" role="status" aria-atomic="true"><h3 id="ed-count"></h3><p id="ed-result"></p></div>
         <div id="ed-actions"></div>
+      </div>
+    </section>
+    <section id="chain" aria-labelledby="chain-title" hidden>
+      <div>
+        <p class="label chapter">02F / On the record</p>
+        <h2 class="big" id="chain-title">What can<br><em>you prove?</em></h2>
+        <p>Three real BNB Chain records. Your editor needs a caption for each. Stick to what a stranger can verify.</p>
+        <p class="caption">Anoma Explorer records from 28 December 2026 UTC. These records illustrate the limits of public evidence. They do not identify the app used or establish a link between users.</p>
+        <p><a href="https://docs.anoma.net/anoma-pay-privacy-guarantees" target="_blank" rel="noopener noreferrer">How AnomaPay handles public details ↗</a></p>
+        <p class="label" id="chain-score"></p>
+      </div>
+      <div class="chain-paper">
+        <div class="chain-bar"><span class="label" id="chain-number"></span><span id="chain-reset-slot"></span></div>
+        <dl>
+          <div><dt>Block</dt><dd id="chain-block"></dd></div>
+          <div><dt>Anoma log index</dt><dd id="chain-log"></dd></div>
+          <div><dt>Token transfer</dt><dd id="chain-amount"></dd></div>
+          <div><dt>Pool entry or exit</dt><dd id="chain-movement"></dd></div>
+          <div><dt>Contract called</dt><dd>0x96f7…053b</dd></div>
+        </dl>
+        <div class="chain-bar"><a id="chain-source" target="_blank" rel="noopener noreferrer">Anoma Explorer ↗</a><a id="chain-scan" target="_blank" rel="noopener noreferrer">BscScan ↗</a></div>
+        <h3 id="chain-prompt" tabindex="-1"></h3>
+        <div id="chain-answers" role="group" aria-labelledby="chain-prompt">
+          <button type="button"></button><button type="button"></button><button type="button"></button>
+        </div>
+        <p id="chain-note" role="status" aria-atomic="true"></p>
+        <span id="chain-next-slot"></span>
+        <span id="chain-report-slot"></span>
       </div>
     </section>
     <section id="studio" aria-labelledby="st-title">
@@ -457,7 +487,7 @@
         <a href="https://docs.anoma.net/anoma-pay-privacy-guarantees" target="_blank" rel="noopener noreferrer">Deposit and withdrawal visibility ↗</a>
         <a href="https://docs.anoma.net/anoma-pay-trust-model" target="_blank" rel="noopener noreferrer">Proving service and trust ↗</a>
       </div>
-      <p class="caption">Only the documentation links need internet access. No wallet connection or personal information is needed.</p>
+      <p class="caption">Only the documentation and explorer links need internet access. No wallet connection or personal information is needed.</p>
     </footer>
   </main>
 </body>
