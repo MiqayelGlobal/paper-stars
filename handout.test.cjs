@@ -44,3 +44,28 @@ test('invalid selectors never reach an SVG, and the print desk stays offline', (
   assert.throws(()=>issue(2,0,0))
   assert.doesNotMatch(readFileSync('handout.js','utf8'),/\b(fetch|XMLHttpRequest|WebSocket|localStorage|sessionStorage|innerHTML|sendBeacon)\b/)
 })
+
+const {recognize,merge} = require('./handout.js')
+
+test('earlier editions survive a local file round trip, and history only grows',async()=>{
+  for(const edition of [1,2]){
+    const f=new Blob([issue(2,edition,0)])
+    assert.equal(await recognize(f),edition)
+    assert.equal(merge(0,edition),edition)
+    assert.equal(merge(edition,edition),edition)
+    assert.equal(merge(3-edition,edition),3)
+    assert.equal(merge(3,edition),3)
+    for(const draft of [1,2,3]) assert.throws(()=>issue(2,draft,3))
+  }
+  for(const bad of [0,3,'1',NaN,null,1.4]) assert.throws(()=>merge(1,bad))
+})
+test('altered bytes, extra data, invalid selections and oversize files fail closed',async()=>{
+  const body=issue(2,1,0)
+  const edited=[body+'\n','\uFEFF'+body,body.replace('Amber','Aaaar'),body.replace('>24.560000 STAR','>24.560001 STAR'),
+    '<svg onload="alert(1)"/>',body.replace('</svg>','<script>xyz</script></svg>'),'']
+  for(const bad of edited) await assert.rejects(recognize(new Blob([bad])))
+  let read=false
+  await assert.rejects(recognize({size:2**31,arrayBuffer(){ read=true }}))
+  assert.equal(read,false)
+  await assert.rejects(recognize(null))
+})
