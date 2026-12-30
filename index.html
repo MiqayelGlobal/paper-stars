@@ -26,6 +26,8 @@
   <script defer src="editor.js"></script>
   <link rel='stylesheet' href="chain.css">
   <script defer src="chain.js"></script>
+  <link rel="stylesheet" href="handout.css">
+  <script defer src="handout.js"></script>
 </head>
 <body>
   <a class="skip" href="#lesson">Skip to the lesson</a>
@@ -47,6 +49,7 @@
         <h1 id="title">Who can read <em>the receipt?</em></h1>
         <p class="story">Mira hired Jo to design a poster for <strong>24 paper stars</strong>. Change the payment type and the viewer to see who learns what.</p>
         <p class="disclaimer">Fictional example · No real funds, accounts or transfers</p>
+        <a href="#handout" id="print-jump" hidden>Make a classroom handout →</a>
         <div class="option-group" role="group" aria-labelledby="payment">
           <h2 id="payment" class="label">Payment type</h2>
           <div class="pills">
@@ -388,6 +391,28 @@
         <ol id="ed-plans" aria-label="Matching plans by first and second total"></ol>
         <div class="pair-summary" role="status" aria-atomic="true"><h3 id="ed-count"></h3><p id="ed-result"></p></div>
         <div id="ed-actions"></div>
+      </div>
+    </section>
+    <section id="handout" aria-labelledby="print-title" hidden>
+      <div class="print-intro">
+        <p class="label chapter">02E.2 / Classroom edition</p>
+        <h2 class="big" id="print-title">The second<br><em>print run</em></h2>
+        <p>Imagine two shielded payments in AnomaPay. Now a teacher wants to share the receipts a week apart. Could the class identify the subscription plan?</p>
+        <p>Choose a sheet to print. At least <strong>three plans</strong> must fit across every edition. The Anoma SDK rounds the fictional totals.</p>
+        <p class="caption">Only the selected receipt and public price exercise go into the SVG. This page counts download requests until reload. Other copies and clues are outside this model.</p>
+      </div>
+      <div class="print-card">
+        <div class="label" id="print-history"></div>
+        <div id="print-pick" role="group" aria-label="Receipts for the class sheet"></div>
+        <div class="print-row"><span>Receipt A</span><strong id="print-a"></strong></div>
+        <div class="print-row"><span>Receipt B</span><strong id="print-b"></strong></div>
+        <div id="print-state" role="status" aria-atomic="true">
+          <p class="label">Plans that fit</p>
+          <h3 id="print-count"></h3>
+          <strong id="print-plans"></strong>
+          <p id="print-note"></p>
+        </div>
+        <div id="print-actions"></div>
       </div>
     </section>
     <section id="chain" aria-labelledby="chain-title" hidden>
