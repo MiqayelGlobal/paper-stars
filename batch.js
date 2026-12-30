@@ -69,7 +69,14 @@
       $("rows").append(item);
     }
   }
-  $("jump").onclick=()=>{$("group").open=true;};
+  function openList() {
+    $("group").open=true;
+    $("group").scrollIntoView({block:"start"});
+  }
+  // A visitor may follow the fragment before this script finishes downloading.
+  $("jump").onclick=openList;
+  if (location.hash==="#group") openList();
+  addEventListener("hashchange",()=>{if(location.hash==="#group")openList();});
   $("list").oninput=hide;
   $("audit").onclick=()=>render(false);
   $("swap").onclick=()=>{reset();render(true);};
@@ -78,4 +85,5 @@
   for(const id of ["compare","practice"])$(id).addEventListener("click",reset);
   addEventListener("pageshow",reset);
   addEventListener("pagehide",reset);
+  $("group").removeAttribute("inert");
 })(globalThis);
