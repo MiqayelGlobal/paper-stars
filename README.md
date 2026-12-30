@@ -10,6 +10,8 @@ Open [index.html](index.html) locally in a modern browser. Try the [draft editor
 
 **Compare locally** checks two full public strings locally, including whitespace. A match proves only text equality and SDK format. It says nothing about ownership, valid keys or the safety of a payment. Confirm the reference through a trusted channel. Never paste a secret. The page makes no network requests after loading, never initiates a transaction and clears both fields when leaving the comparison.
 
+**Check a list of invoices** compares up to 50 pairs of public addresses. Try the built-in swap. Both destinations are correctly encoded, each belongs on the other invoice, and neither is repeated. A duplicate check alone would miss it. For a local list, paste two tab-separated columns without headers or identifying details. The report gives row numbers for exact swaps, other reference matches, repeated destinations and malformed inputs. Verify the original references through a trusted channel. The report cannot detect a compromised reference list.
+
 The offline bundle in `address-sdk.js` contains the Pay Address functions from `@anomaorg/anoma-app-sdk` 2.0.1. To inspect provenance, verify the npm archive with `verify-sdk.py --published` using Python, then take the UTF-8 slice of `package/dist/index.js` starting at `const getCrc32 =` and ending immediately before the first `//#endregion` after `function isValidPayAddress`. Compare its SHA-256 with the bundle header. Imports are bs58 6.0.0, base-x 5 and crc-32 1.2.2, bundled for ES2020 using esbuild 0.25.12. Dependency notices are in the bundle. Run `node --test address.test.cjs` to check the examples, all truncated prefixes and a substitution at every character position.
 
 ## Check the public record
