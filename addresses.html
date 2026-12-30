@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Paper Stars · Spot the switch</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1160px;padding:clamp(18px,4vw,54px);background:#f8f6ec;color:#1d2644;font:17px/1.45 system-ui,sans-serif}
+header,footer,nav,.strip{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header,footer{padding-bottom:18px;border-bottom:1px solid #c8bfaa}footer{padding:20px 0;border-top:1px solid #c8bfaa;border-bottom:0;font-size:15px}
+header strong{font:25px Georgia,serif}a{color:inherit;text-underline-offset:4px}
+main{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(20px,6vw,85px);margin:clamp(25px,5vw,62px) 0;align-items:start}
+small,label{font:700 13px monospace;letter-spacing:.06em;text-transform:uppercase;color:#983519}
+h1,h2,p{margin:0}h1{font:normal clamp(52px,6.5vw,84px)/.98 Georgia,serif;letter-spacing:-.055em;margin:18px 0}em{color:#9f391b}
+p{margin:12px 0}.note,details{font-size:14px}summary{cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+article{padding:clamp(15px,3vw,34px);border-radius:24px;background:#eeebdc;min-width:0}
+button,textarea{font:650 15px system-ui,sans-serif;color:inherit;background:#fffdf5;padding:13px 12px;min-height:46px;border-radius:10px;border:0;transition:transform .15s,background-color .15s}
+button{cursor:pointer;flex:1}button:hover{box-shadow:0 0 0 2px #925139}button:active{transform:scale(.975)}
+button[aria-pressed=true],.main{background:#1e2647;color:#fff}textarea{display:block;font:14px/1.4 monospace;width:100%;resize:vertical;min-height:82px;overflow-wrap:anywhere;margin:6px 0 12px;caret-color:#9b361e}
+.card{background:#fffdf5;padding:16px;margin:12px 0;border-radius:14px}.card code{font-size:14px;overflow-wrap:anywhere}
+.strip{margin-bottom:9px}.stamp{font-size:14px;color:#2a6553;font-weight:700}.stamp.bad{color:#97391c}
+#verdict{border-top:1px solid #b6ae97;margin-top:16px;padding-top:14px}h2{font:normal 32px Georgia,serif;letter-spacing:-.025em}
+#reason{font-size:16px}.red{color:#96391e}#first{font-size:14px;font-weight:600}#retry{background:none;padding-left:0;text-decoration:underline}
+[hidden]{display:none!important}#cases{margin:16px 0 10px}
+@media(max-width:750px){main{grid-template-columns:1fr}header strong{font-size:21px}h1{font-size:49px;margin:8px 0}h1 br{display:none}button{padding:10px 6px;font-size:14px}nav{gap:6px}.card{padding:12px}article{padding:14px}h2{font-size:27px}header{font-size:14px}}
+@media(prefers-reduced-motion:reduce){button,textarea{transition:none}button:active{transform:none}}
+</style>
+<header><strong>✺ Paper Stars</strong><a href="./#ed-lab">Back to the studio</a></header>
+<main>
+<section>
+<small>AnomaPay / Before sending</small>
+<h1>Spot the <br><em>switch.</em></h1>
+<p>A printer confirmed a Pay Address by phone. A new invoice arrives. Both addresses pass the SDK format check. Would you use the one on the invoice?</p>
+<p class="note">The samples use invented bytes. They cannot receive a payment here. The previews mask the middle and the comparison uses the full text.</p>
+<details><summary>What is checked?</summary><p>The Anoma App SDK 2.0.1 decoder checks the encoding, length and checksum. It cannot prove ownership, key usability or who sent a message. Verify the reference through a separate trusted channel. This page never initiates payments.</p></details>
+</section>
+<article>
+<nav aria-label="Mode"><button id="practice" aria-pressed="true">Try the lesson</button><button id="compare" aria-pressed="false">Compare locally</button></nav>
+<div id="lesson">
+<nav id="cases" aria-label="Examples"><button data-case>Switch</button><button data-case>Typo</button><button data-case>Match</button></nav>
+<div class="card"><div class="strip"><label>Confirmed</label><span class="stamp" id="va"></span></div><code id="a"></code></div>
+<div class="card"><div class="strip"><label>Invoice</label><span class="stamp" id="vb"></span></div><code id="b"></code></div>
+<nav aria-label="Decision"><button id="same">Same address</button><button id="stop">Stop and check</button></nav>
+</div>
+<div id="local" hidden>
+<p class="note">Only use public Anoma Pay Addresses. Never enter secrets or recovery words. Inputs stay on this page. Switching modes or leaving clears them.</p>
+<label for="ref">Confirmed reference</label>
+<textarea id="ref" rows="3" maxlength="512" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="none"></textarea>
+<label for="dest">Proposed destination</label>
+<textarea id="dest" rows="3" maxlength="512" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="none"></textarea>
+<nav><button id="run" class="main">Compare full text</button><button id="clear">Clear both</button></nav>
+</div>
+<div id="verdict" role="status" aria-atomic="true" hidden><h2 id="out"></h2><p id="reason"></p><span id="first"></span></div>
+</article></main>
+<footer><span>Offline · No wallet connection · No network requests</span><a href="./check.html">Open the separate live reader →</a></footer>
+<script src="address-sdk.js"></script><script src="desk.js"></script>
+</html>
