@@ -55,7 +55,7 @@ button[aria-pressed=true],.main{background:#1e2647;color:#fff}textarea{display:b
 </div>
 <div id="verdict" role="status" aria-atomic="true" hidden><h2 id="out"></h2><p id="reason"></p><span id="first"></span></div>
 </article></main>
-<details id="group">
+<details id="group" inert>
 <summary>Check a list of invoices</summary>
 <p>Two correct addresses can land on the wrong invoices. Try the example to see how a swap looks. A repeated destination may be intentional. Check it with the recipients.</p>
 <p class="note">Paste only two spreadsheet columns, up to 50 rows. Use public Pay Addresses only. Leave out names, headers, private keys and recovery words. No rows are saved. Closing this panel clears the list.</p>
@@ -67,5 +67,5 @@ button[aria-pressed=true],.main{background:#1e2647;color:#fff}textarea{display:b
 <p class="note">Results show row numbers only. Matching text does not verify who owns an address or authorize a payment. Confirm the references independently.</p>
 </details>
 <footer><span>Offline · No wallet connection · No network requests</span><a href="./check.html">Open the separate live reader →</a></footer>
-<script src="address-sdk.js"></script><script src="desk.js"></script><script src="batch.js"></script>
+<script src="address-sdk.js"></script><script src="desk.js"></script><script src="batch.js?v=25b"></script>
 </html>
