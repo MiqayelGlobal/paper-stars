@@ -2,7 +2,13 @@
 
 Two receipts each match three subscription plans. Together they can reveal exactly which plan someone chose. Can you teach the lesson without identifying the customer?
 
-Open [index.html](index.html) locally in a modern browser. Try the [draft editor](index.html#ed-lab), make a correction and compare the four outcomes. No installation or account is needed. Everything stays in the browser.
+Open [index.html](index.html) locally in a modern browser. Try the [draft editor](index.html#ed-lab), make a correction and compare the four outcomes. No installation or account is needed. The lesson stays offline.
+
+## Check the public record
+
+[Open the optional receipt reader](check.html). Pick an example or paste a public Anoma Explorer BNB transaction link. Only pressing the check button contacts the public BNB RPC endpoint. It sees your IP address and the transaction hash. No wallet or signature is needed.
+
+The reader checks the reported chain, successful transaction, destination adapter, event signature and log index. It then cross-checks the transaction's position in the block returned by the same node. A single USDT movement is displayed in exact token units. No Transfer event means the receipt has no such event, not that somebody paid zero. The label cannot establish which interface the sender used or what they bought. This is a single-provider consistency check.
 
 ## What runs
 
