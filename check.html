@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src https://bsc-dataseed.bnbchain.org; base-uri 'none'; form-action 'none'">
+<title>Paper Stars · Read a public receipt</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;color:#202745;background:#f8f6ec;font:17px/1.45 system-ui,sans-serif;max-width:1120px;padding:clamp(15px,4vw,52px)}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+a{color:inherit;text-underline-offset:4px}header{border-bottom:1px solid #bcb8a6;padding-bottom:20px}header strong{font:26px Georgia,serif}
+small,label{font:bold 13px monospace;color:#9b361b;letter-spacing:.07em;text-transform:uppercase}h1,h2,p{margin:0}
+main{display:grid;grid-template-columns:1fr 1.08fr;gap:clamp(20px,6vw,88px);padding:clamp(25px,5vw,68px) 0;align-items:start}
+h1{font:normal clamp(47px,6.2vw,86px)/.98 Georgia,serif;letter-spacing:-.045em;margin:18px 0 24px}
+em{color:#993720}section p{margin:18px 0}form{padding:clamp(16px,3vw,34px);border-radius:24px;background:#eeebdc;min-width:0}
+nav{gap:5px;margin-bottom:18px}button,input{font:inherit;border-radius:10px;border:0;color:inherit;background:#fffdf5;padding:13px;min-height:46px;min-width:0}
+button{cursor:pointer;font-size:15px;font-weight:650;flex:1;transition:background .16s,transform .16s}button[aria-pressed=true]{background:#96391e;color:white}button:hover{box-shadow:0 0 0 2px #c27550}button:active{transform:scale(.97)}
+input{display:block;font:15px monospace;width:100%;margin:8px 0 10px}#verify{width:100%;background:#1e2647;color:white;margin:15px 0 0}#verify:disabled{opacity:.7;cursor:wait}
+.fine,#status,footer{font-size:14px}#status{margin-top:14px;font-weight:650;overflow-wrap:anywhere}
+#result{margin-top:14px;padding:18px;background:#fffdf4;border-radius:16px}h2{font:normal 32px Georgia,serif;margin:8px 0;overflow-wrap:anywhere}#meaning{font-size:16px}footer{border-top:1px solid #bcb8a6;padding-top:16px}#result footer{margin-top:20px}#hash{font:14px monospace}
+@media(max-width:740px){main{grid-template-columns:1fr}header strong{font-size:22px}nav button{padding:10px 4px}section p{margin:10px 0}h1{margin:10px 0 18px}}
+@media(prefers-reduced-motion:reduce){button{transition:none}button:active{transform:none}}
+</style>
+<header><strong>✺ Paper Stars</strong><a href="./#chain">Back to the lesson</a></header>
+<main>
+<section><small>Public records / BNB Chain</small>
+<h1>What does<br>the chain<br><em>really say?</em></h1>
+<p>Choose one of three Anoma Explorer records or paste a public BNB transaction link from that explorer. Match its adapter event to the receipt and its position in the block.</p>
+<p class="fine">This checks one public node’s response. It cannot identify a private payment, its participants or the app that submitted it. Only the adapter used in our examples is supported.</p>
+<a href="https://docs.anoma.net/anoma-pay-privacy-guarantees" target="_blank" rel="noopener noreferrer">What AnomaPay keeps private ↗</a>
+</section>
+<form id="check" autocomplete="off">
+<nav aria-label="Public examples"><button type="button" data-sample>Record 1</button><button type="button" data-sample>Record 2</button><button type="button" data-sample>Record 3</button></nav>
+<label for="url">Public Anoma Explorer link</label>
+<input id="url" spellcheck="false" autocapitalize="none" maxlength="180" inputmode="url" placeholder="https://explorer.anoma.net/transactions/…">
+<p class="fine">Public links only. Never paste a key or recovery phrase. Checking sends the transaction hash and block request to bsc-dataseed.bnbchain.org, which also sees your IP. No wallet or payment.</p>
+<button id="verify" type="submit">Check on BNB Chain →</button>
+<p id="status" role="status"></p>
+<section id="result" hidden aria-live="polite">
+<small>Block <span id="block"></span> · Log <span id="log"></span></small>
+<h2 id="amount"></h2><span id="hash"></span><p id="meaning"></p>
+<footer><a id="source" target="_blank" rel="noopener noreferrer">Anoma Explorer ↗</a><a id="scan" target="_blank" rel="noopener noreferrer">BscScan ↗</a></footer>
+</section>
+</form></main>
+<footer><span>Reading a receipt does not initiate a transaction.</span><a href="./#handout">Make a classroom sheet →</a></footer>
+<script src="check.js"></script>
+</html>
