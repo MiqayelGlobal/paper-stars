@@ -4,6 +4,14 @@ Two receipts each match three subscription plans. Together they can reveal exact
 
 Open [index.html](index.html) locally in a modern browser. Try the [draft editor](index.html#ed-lab), make a correction and compare the four outcomes. No installation or account is needed. The lesson stays offline.
 
+## Before sending
+
+[Spot the switch](addresses.html) asks a different question. If a printer confirms one Pay Address and a new invoice contains a different one, can both pass the checksum? Try Switch, Typo and Match. Correcting an answer preserves your first choice for the current exercise. The example addresses use invented bytes, including dummy keys. They are only format fixtures.
+
+**Compare locally** checks two full public strings locally, including whitespace. A match proves only text equality and SDK format. It says nothing about ownership, valid keys or the safety of a payment. Confirm the reference through a trusted channel. Never paste a secret. The page makes no network requests after loading, never initiates a transaction and clears both fields when leaving the comparison.
+
+The offline bundle in `address-sdk.js` contains the Pay Address functions from `@anomaorg/anoma-app-sdk` 2.0.1. To inspect provenance, verify the npm archive with `verify-sdk.py --published` using Python, then take the UTF-8 slice of `package/dist/index.js` starting at `const getCrc32 =` and ending immediately before the first `//#endregion` after `function isValidPayAddress`. Compare its SHA-256 with the bundle header. Imports are bs58 6.0.0, base-x 5 and crc-32 1.2.2, bundled for ES2020 using esbuild 0.25.12. Dependency notices are in the bundle. Run `node --test address.test.cjs` to check the examples, all truncated prefixes and a substitution at every character position.
+
 ## Check the public record
 
 [Open the optional receipt reader](check.html). Pick an example or paste a public Anoma Explorer BNB transaction link. Only pressing the check button contacts the public BNB RPC endpoint. It sees your IP address and the transaction hash. No wallet or signature is needed.
